@@ -1,0 +1,40 @@
+# MiMo Sentinel Configuration
+mimo:
+  api_key: "your-mimo-api-key"
+  model: "xiaomi/mimo-v2.5-pro"
+  base_url: "https://api.xiaomimimo.com"
+  max_tokens: 4096
+  temperature: 0.1
+
+chains:
+  ethereum:
+    rpc_url: "https://eth.llamarpc.com"
+    chain_id: 1
+    block_time: 12.0
+  polygon:
+    rpc_url: "https://polygon-rpc.com"
+    chain_id: 137
+    block_time: 2.0
+  bsc:
+    rpc_url: "https://bsc-dataseed.binance.org"
+    chain_id: 56
+    block_time: 3.0
+
+alerts:
+  telegram:
+    enabled: false
+    bot_token: ""
+    chat_id: ""
+  discord:
+    enabled: false
+    webhook_url: ""
+
+thresholds:
+  flash_loan:
+    min_borrow_usd: 100000
+  rug_pull:
+    lp_drain_pct: 60
+  oracle_guard:
+    price_deviation_pct: 5
+  whale_tracker:
+    min_movement_usd: 500000
